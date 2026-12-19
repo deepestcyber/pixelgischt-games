@@ -1,0 +1,136 @@
+# Texils: pieces of four blocks fall into a well in the dark; a lantern falls
+# with each and keeps burning, dimmer, in the two pieces landed last.
+name = "Texils"
+entry = "main.luau"
+players = [1, 1]
+
+description = "Falling blocks in the dark. A lantern falls with each piece and stays in it, dimming, for the two pieces after; everything else is up to your memory and the fog."
+authors = ["kratenko"]
+version = "0.1.0"
+changelog = "CHANGELOG.md"
+icon = "icon.png"
+instructions = """
+Fill rows across the well to clear them.
+
+Left and right move the piece, held they slide it. The round arrows turn it. Down moves it a row, held it keeps going. Drop drops it at once.
+
+You see only what the lanterns light: the falling piece's, and the dimmer ones of the two pieces landed last."""
+
+[settings.level]
+label = "Start level"
+choices = [
+	{ value = 1, label = "1" },
+	{ value = 5, label = "5" },
+	{ value = 10, label = "10" },
+	{ value = 15, label = "15" },
+]
+default = 1
+
+# Drawn by draw.py, each at the scales 1 to 6 (blocks of 8 to 48 pixels):
+# the tiles, seven pieces' colours, wall, the well's empty inside and a row
+# cleared; the digits of the score. The game takes the scale that fits the display.
+[images.tiles_1]
+file = "tiles_1.png"
+frames = 10
+
+[images.tiles_2]
+file = "tiles_2.png"
+frames = 10
+
+[images.tiles_3]
+file = "tiles_3.png"
+frames = 10
+
+[images.tiles_4]
+file = "tiles_4.png"
+frames = 10
+
+[images.tiles_5]
+file = "tiles_5.png"
+frames = 10
+
+[images.tiles_6]
+file = "tiles_6.png"
+frames = 10
+
+[images.digits_1]
+file = "digits_1.png"
+frames = 10
+
+[images.digits_2]
+file = "digits_2.png"
+frames = 10
+
+[images.digits_3]
+file = "digits_3.png"
+frames = 10
+
+[images.digits_4]
+file = "digits_4.png"
+frames = 10
+
+[images.digits_5]
+file = "digits_5.png"
+frames = 10
+
+[images.digits_6]
+file = "digits_6.png"
+frames = 10
+
+[controller]
+orientation = "landscape"
+
+[[controller.controls]]
+name = "score"
+kind = "text"
+label = "Score"
+area = [2, 2, 30, 22]
+
+[[controller.controls]]
+name = "lines"
+kind = "text"
+label = "Lines"
+area = [35, 2, 30, 22]
+
+[[controller.controls]]
+name = "level"
+kind = "text"
+label = "Level"
+area = [68, 2, 30, 22]
+
+[[controller.controls]]
+name = "left"
+kind = "button"
+label = "←"
+area = [2, 28, 22, 68]
+
+[[controller.controls]]
+name = "right"
+kind = "button"
+label = "→"
+area = [26, 28, 22, 68]
+
+[[controller.controls]]
+name = "rotate_ccw"
+kind = "button"
+label = "↺"
+area = [52, 28, 22, 33]
+
+[[controller.controls]]
+name = "rotate"
+kind = "button"
+label = "↻"
+area = [76, 28, 22, 33]
+
+[[controller.controls]]
+name = "down"
+kind = "button"
+label = "↓"
+area = [52, 63, 22, 33]
+
+[[controller.controls]]
+name = "drop"
+kind = "button"
+label = "Drop"
+colour = "#f08c14"
+area = [76, 63, 22, 33]
